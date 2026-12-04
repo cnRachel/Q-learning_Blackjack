@@ -1,4 +1,4 @@
-# CS 471 Final Project CHECKPOINT ✅ — Q-Learning for Blackjack Strategy
+# CS 471 Final Project SUBMITTED VERSION ✅ — Q-Learning for Blackjack Strategy
 
 A tabular **Q-learning** agent learns when to **Hit** or **Stand** in a simplified game of Blackjack by playing simulated hands. After training, the frozen agent is evaluated with **no exploration** on **separate games** and compared against fixed strategies and the exact optimal policy.
 
