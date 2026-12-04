@@ -23,7 +23,7 @@ All four policies play the **same 100,000 unseen deals** (evaluation seed 2026; 
 ## Repository layout
 
 ```
-cs471-blackjack-qlearning/
+Q-learning_Blackjack/
 ├── blackjack_rl/              # all project code (importable package)
 │   ├── env.py                 # Blackjack simulator; the rules are in the docstring
 │   ├── agent.py               # Q-learning: update, ε-greedy, training loop (mirrors HW4 Parts VI–VII)
@@ -34,7 +34,7 @@ cs471-blackjack-qlearning/
 │   ├── experiment.py          # hyperparameters (CONFIG) and the experiment pipeline
 │   └── plots.py               # figures
 ├── notebooks/
-│   └── checkpoint_demo.ipynb  # the walkthrough, saved WITH outputs
+│   └── final_project_demo.ipynb  # the walkthrough, saved WITH outputs
 ├── scripts/
 │   └── run_experiment.py      # reproduces every number and figure without Jupyter
 ├── tests/                     # 18 pytest correctness checks
@@ -47,19 +47,33 @@ cs471-blackjack-qlearning/
 
 ## Setup
 
-Requires **Python 3.10+**.
+Requires **Python 3.10+** and Git.
 
 ```bash
-git clone <your-repo-url>
-cd cs471-blackjack-qlearning
+git clone https://github.com/<your-username>/Q-learning_Blackjack.git
+cd Q-learning_Blackjack
+```
 
-python -m venv .venv
+Create and activate a virtual environment:
+
+```bash
 # macOS/Linux:
+python3 -m venv .venv
 source .venv/bin/activate
-# Windows (PowerShell):
-.venv\Scripts\Activate.ps1
+```
 
+```powershell
+# Windows (PowerShell):
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # only needed if activation is blocked
+.venv\Scripts\Activate.ps1
+```
+
+Install the dependencies and confirm everything works:
+
+```bash
 pip install -r requirements.txt
+python -m pytest -v        # should end with "18 passed"
 ```
 
 ## How to run
@@ -71,7 +85,7 @@ Run every command from the repository root.
 | Run the correctness tests | `python -m pytest -v` | ~5 s |
 | Reproduce all results and figures → `results/` | `python scripts/run_experiment.py` | ~10 s |
 | Quick smoke run (50k episodes) → `results/quick/` | `python scripts/run_experiment.py --quick` | ~2 s |
-| Open the walkthrough notebook | `jupyter notebook notebooks/checkpoint_demo.ipynb`, then *Kernel → Restart & Run All* | ~1 min |
+| Open the walkthrough notebook | `jupyter notebook notebooks/final_project_demo.ipynb`, then *Kernel → Restart & Run All* | ~1 min |
 
 Everything is seeded, so repeated runs on the same machine give the same numbers.
 
