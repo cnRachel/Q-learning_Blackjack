@@ -10,7 +10,6 @@
   contribution statement)
 
 ## Rachel Chen (GitHub: cnRachel)
-- Created and maintains the team GitHub repository
 - Built and pushed the initial codebase: environment simulator (env.py), Q-learning agent (agent.py), baselines, DP optimal policy (optimal.py), offline dataset processing (dataset.py), evaluation, experiment runner and plotting, plus the original 18 tests
 - Designed and built the checkpoint demo notebook, wrote the checkpoint submission pdf
 - Ran the final training and evaluation experiment and updated the results files and figures
