@@ -22,6 +22,3 @@
 
 ## Shared work
 - brainstorming, design review, presentation prep, worked on final report together
-
-## Note on commit history
-Most early commits were pushed from Rachel's account while the team worked together. Interactive mode commits were made by Laura. A seperate branch was implemented and merged for interactive mode.
