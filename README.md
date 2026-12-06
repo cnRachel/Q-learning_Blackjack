@@ -1,4 +1,4 @@
-# CS 471 Final Project SUBMITTED VERSION ✅ — Q-Learning for Blackjack Strategy
+# CS 471 Final Project — Q-Learning for Blackjack Strategy
 
 A tabular **Q-learning** agent learns when to **Hit** or **Stand** in a simplified game of Blackjack by playing simulated hands. After training, the frozen agent is evaluated with **no exploration** on **separate games** and compared against fixed strategies and the exact optimal policy.
 
@@ -31,13 +31,15 @@ Q-learning_Blackjack/
 │   ├── optimal.py             # exact optimal Q* by dynamic programming (reference only)
 │   ├── evaluate.py            # exploration-free evaluation on fixed, shared deals + 95% CI
 │   ├── dataset.py             # Kaggle data: loading, dealer check, offline Q-learning
+│   ├── interactive.py         # interactive mode: play with agent advice, or watch the agent
 │   ├── experiment.py          # hyperparameters (CONFIG) and the experiment pipeline
 │   └── plots.py               # figures
 ├── notebooks/
 │   └── final_project_demo.ipynb  # the walkthrough, saved WITH outputs
 ├── scripts/
-│   └── run_experiment.py      # reproduces every number and figure without Jupyter
-├── tests/                     # 18 pytest correctness checks
+│   ├── run_experiment.py      # reproduces every number and figure without Jupyter
+│   └── play.py                # interactive mode (play in the terminal)
+├── tests/                     # 27 pytest correctness checks
 ├── data/
 │   └── sample_hands.csv       # first 6,000 rows of the Kaggle dataset (tests use this)
 ├── results/                   # CSV tables + PNG figures written by run_experiment.py
@@ -73,7 +75,7 @@ Install the dependencies and confirm everything works:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -v        # should end with "18 passed"
+python -m pytest -v        # should end with "27 passed"
 ```
 
 ## How to run
@@ -85,9 +87,36 @@ Run every command from the repository root.
 | Run the correctness tests | `python -m pytest -v` | ~5 s |
 | Reproduce all results and figures → `results/` | `python scripts/run_experiment.py` | ~10 s |
 | Quick smoke run (50k episodes) → `results/quick/` | `python scripts/run_experiment.py --quick` | ~2 s |
+| Play interactively with the agent as advisor | `python scripts/play.py` | ~3 s to train, then you play |
 | Open the walkthrough notebook | `jupyter notebook notebooks/final_project_demo.ipynb`, then *Kernel → Restart & Run All* | ~1 min |
 
 Everything is seeded, so repeated runs on the same machine give the same numbers.
+
+## Interactive mode
+
+Play Blackjack in the terminal with the trained agent as your advisor, or watch it play.
+
+```bash
+python scripts/play.py                       # you play; type h (Hit), s (Stand) or q (quit)
+python scripts/play.py --watch --hands 10    # the agent plays 10 hands and explains each move
+python scripts/play.py --seed 5              # same cards every run (handy for demos)
+python scripts/play.py --episodes 50000      # train a weaker agent, to see what less training does
+```
+
+At start-up the agent is trained with the settings in `CONFIG` (same seed, so it is the same agent as in the results above). Then, for every decision you face, the screen shows:
+
+```
+Dealer shows: 9
+Your hand:    4 10 (hard 14)
+  Agent Q-values:   Stand -0.547   Hit -0.433   -> agent says HIT
+  Optimal (DP):     Stand -0.543   Hit -0.431   -> optimal is HIT
+Hit or Stand? [h/s, q to quit]
+```
+
+* **Agent Q-values** are the learned estimates of the average reward of each action from this state; the agent picks the larger one.
+* **Optimal (DP)** shows the exact values from `optimal.py`, so you can see how close learning got. A note appears in states where the two disagree.
+* After each hand, the agent **replays the same cards** (the deal is drawn in advance, like the shared deals in evaluation), so "you vs. agent" compares decisions, not luck. A running score and how often you agreed with the agent are shown at the end.
+* The agent is frozen (ε = 0) and is never updated while you play.
 
 ## Dataset (optional)
 
@@ -143,7 +172,7 @@ All values live in `blackjack_rl/experiment.py` → `CONFIG`.
 
 ## Correctness checks
 
-`python -m pytest -v` runs 18 checks. The main ones:
+`python -m pytest -v` runs 27 checks. The main ones:
 
 | Check | Expected behavior |
 |---|---|
@@ -155,6 +184,7 @@ All values live in `blackjack_rl/experiment.py` → `CONFIG`.
 | Reproducibility | Same seed → identical Q-table; evaluation never changes Q |
 | Obvious actions | Stand on hard 20–21; hit hard 8–11 |
 | Headline result | random < stand-17 < Q-learning, and Q-learning within 0.01 of optimal on unseen deals |
+| Interactive mode | Scripted keyboard input: bad input is re-asked, a natural ends the hand without asking, scores add up, the agent replays the same cards, Q never changes |
 | Dataset parsing | Recorded hands become correct (s, a, r, s′) sequences; mis-scored hands dropped |
 
 ## Known limitations and findings

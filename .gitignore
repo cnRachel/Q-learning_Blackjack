@@ -11,3 +11,4 @@ venv/
 .DS_Store
 kaggle.json
 results/quick/
+.venv/
